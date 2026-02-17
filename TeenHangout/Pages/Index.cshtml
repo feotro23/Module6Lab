@@ -1,0 +1,111 @@
+﻿@page
+@model IndexModel
+@{
+    // Sets the title of the browser tab/window
+    ViewData["Title"] = "Teen Hangout";
+}
+
+<div class="container mt-4">
+    <h1 class="text-center text-primary">Teen Hangout</h1>
+    <p class="text-center">Your virtual space to connect!</p>
+
+    @*Display Total Likes*@
+    <div class="badge bg-danger fs-5 mb-4">
+            Total Community Likes: @Model.TotalLikes
+        </div>
+    
+
+    @*Display Members*@
+
+    <div class="card my-4">
+        <div class="card-body">
+            <h2>Our Members</h2>
+
+            @*Loop through the users array defined in IndexModel.cs*@
+
+            @for (int i = 0; i < Model.Users.Length; i++)
+            {
+                <div class="alert alert-secondary">
+                    <strong>@Model.Users[i].Username</strong> - 
+                    Age: @Model.Users[i].Age - 
+                    Favorite Color: @Model.Users[i].FavoriteColor
+                </div>
+            }
+        </div>
+    </div>
+
+    @* Senior Posts 16+ *@
+    <div class="card my-4 border-warning">
+        <div class="card-header bg-warning text-dark">
+            <h2>Senior Posts (Ages 16+)</h2>
+        </div>
+        <div class="card-body">
+            @for (int i = 0; i < Model.Posts.Length; i++)
+            {
+                // Create a variable to hold the age once we find it
+                int authorAge = 0;
+
+                // Loop through users to find who wrote this post
+                @for (int j = 0; j < Model.Users.Length; j++)
+                {
+                    if (Model.Users[j].Username == Model.Posts[i].Username)
+                    {
+                        authorAge = Model.Users[j].Age;
+                    }
+                }
+
+                // Only show this HTML if the author is 16 or older
+                @if (authorAge >= 16)
+                {
+                    <div class="alert alert-light border-dark">
+                        <strong>@Model.Posts[i].Username (Age: @authorAge)</strong>
+                        <p>@Model.Posts[i].Content</p>
+                        <small>Likes: @Model.Posts[i].Likes</small>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+    
+    @* Recent Posts*@
+
+    <div class="card my-4">
+        <div class="card-body">
+            <h2>Recent Posts</h2>
+            @* Loop through all posts to display the feed*@
+
+            @for (int i = 0; i < Model.Posts.Length; i++)
+            {
+                <div class="alert alert-info">
+                    <strong>@Model.Posts[i].Username</strong>
+                    <p>@Model.Posts[i].Content</p>
+                    <small>Likes: @Model.Posts[i].Likes</small>
+                </div>
+            }
+        </div>
+    </div>
+
+    @* Popular Posts *@
+
+    <div class="card my-4">
+        <div class="card-body">
+            <h2>Popular Posts (20+ Likes)</h2>
+
+            @* Iterate through posts again to find the popular ones *@
+
+            @for (int i = 0; i < Model.Posts.Length; i++)
+            {
+                @* Logic: Only render HTML if the post has 20 or more likes *@
+
+                @if (Model.Posts[i].Likes >= 20)
+                {
+                    <div class="alert alert-success">
+                        <strong>@Model.Posts[i].Username</strong>
+                        <p>@Model.Posts[i].Content</p>
+                        <strong>Likes: @Model.Posts[i].Likes</strong>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
